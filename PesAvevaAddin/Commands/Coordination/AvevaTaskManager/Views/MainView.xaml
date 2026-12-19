@@ -1,0 +1,403 @@
+﻿<Window x:Class="PesAvevaAddin.Commands.Coordination.AvevaTaskManager.Views.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:PesAvevaAddin.Commands.Coordination.AvevaTaskManager.Views"
+        Title="AvevaTaskManager" Width="730" Height="700"
+        MinWidth="730" MinHeight="700" ResizeMode="CanResize" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="Фильтрация заданий" Margin="5,5,5,0" Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    
+                    <!--TaskID-->
+                    <TextBlock Text="TaskID:"
+                               ToolTip="Фильтр по ID задания"
+                               Grid.Row="0" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <TextBox Text="{Binding TaskIdFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Фильтр по ID задания"
+                             Grid.Row="0" Grid.Column="1"
+                             Margin="0,5,0,0" Padding="2"/>
+
+                    <Button Content="↺"
+                            ToolTip="Сброс фильтра ID задания"
+                            Grid.Row="0" Grid.Column="2"
+                            Margin="5,5,5,0" Padding="5,2,5,2"
+                            Command="{Binding ResetTaskIdFilterCommand}"/>
+
+                    <!--Дата создания с-->
+                    <TextBlock Text="Дата создания с:"
+                               ToolTip="Фильтр по дате создания. Нижний диапазон дат"
+                               Grid.Row="1" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <ComboBox ItemsSource="{Binding DateCreations}"
+                              ItemStringFormat="{}{0:dd.MM.yyyy}"
+                              SelectedItem="{Binding SelectedFromDateCreation}"
+                              ToolTip="Фильтр по дате создания. Нижний диапазон дат"
+                              Grid.Row="1" Grid.Column="1"
+                              Margin="0,5,0,0" Padding="2"/>
+
+                    <Button Content="↺"
+                            ToolTip="Сброс фильтра даты создания. Нижний диапазон дат"
+                            Grid.Row="1" Grid.Column="2"
+                            Margin="5,5,5,0" Padding="5,2,5,2"
+                            Command="{Binding ResetFromDateCreationFilterCommand}"/>
+
+                    <!--Дата создания по-->
+                    <TextBlock Text="Дата создания по:"
+                               ToolTip="Фильтр по дате создания. Верхний диапазон дат"
+                               Grid.Row="2" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <ComboBox ItemsSource="{Binding DateCreations}"
+                              ItemStringFormat="{}{0:dd.MM.yyyy}"
+                              SelectedItem="{Binding SelectedToDateCreation}"
+                              ToolTip="Фильтр по дате создания. Верхний диапазон дат"
+                              Grid.Row="2" Grid.Column="1"
+                              Margin="0,5,0,0" Padding="2"/>
+
+                    <Button Content="↺"
+                            ToolTip="Сброс фильтра даты создания. Верхний диапазон дат"
+                            Grid.Row="2" Grid.Column="2"
+                            Margin="5,5,5,0" Padding="5,2,5,2"
+                            Command="{Binding ResetToDateCreationFilterCommand}"/>
+
+                </Grid>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!--Дата изменения с-->
+                    <TextBlock Text="Дата изменения с:"
+                               ToolTip="Фильтр по дате изменения. Нижний диапазон дат"
+                               Grid.Row="0" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <ComboBox ItemsSource="{Binding DateChanges}"
+                              ItemStringFormat="{}{0:dd.MM.yyyy}"
+                              SelectedItem="{Binding SelectedFromDateChange}"
+                              ToolTip="Фильтр по дате изменения. Нижний диапазон дат"
+                              Grid.Row="0" Grid.Column="1"
+                              Margin="0,5,0,0" Padding="2"/>
+
+                    <Button Content="↺"
+                            ToolTip="Сброс фильтра даты изменения. Нижний диапазон дат"
+                            Grid.Row="0" Grid.Column="2"
+                            Margin="5,5,5,0" Padding="5,2,5,2"
+                            Command="{Binding ResetFromDateChangeFilterCommand}"/>
+
+                    <!--Дата изменения по-->
+                    <TextBlock Text="Дата изменения по:"
+                               ToolTip="Фильтр по дате изменения. Верхний диапазон дат"
+                               Grid.Row="1" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <ComboBox ItemsSource="{Binding DateChanges}"
+                              ItemStringFormat="{}{0:dd.MM.yyyy}"
+                              SelectedItem="{Binding SelectedToDateChange}"
+                              ToolTip="Фильтр по дате изменения. Верхний диапазон дат"
+                              Grid.Row="1" Grid.Column="1"
+                              Margin="0,5,0,0" Padding="2"/>
+
+                    <Button Content="↺"
+                            ToolTip="Сброс фильтра даты изменения. Верхний диапазон дат"
+                            Grid.Row="1" Grid.Column="2"
+                            Margin="5,5,5,0" Padding="5,2,5,2"
+                            Command="{Binding ResetToDateChangeFilterCommand}"/>
+
+                    <!--Статус задания-->
+                    <TextBlock Text="Активно:"
+                               ToolTip="Фильтр по статусу задания"
+                               Grid.Row="2" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <ComboBox ItemsSource="{Binding TaskStatuses}"
+                              SelectedItem="{Binding SelectedTaskStatus}"
+                              ToolTip="Фильтр по статусу задания"
+                              Grid.Row="2" Grid.Column="1"
+                              Margin="0,5,0,0" Padding="2"/>
+
+                    <Button Content="↺"
+                            ToolTip="Сброс фильтра для статуса задания"
+                            Grid.Row="2" Grid.Column="2"
+                            Margin="5,5,5,0" Padding="5,2,5,2"
+                            Command="{Binding ResetTaskStatusFilterCommand}"/>
+
+                </Grid>
+
+            </Grid>
+        </GroupBox>
+
+        <ListView Grid.Row="1" Margin="5,5,5,0"
+                  ItemsSource="{Binding TaskList}"
+                  SelectedItem="{Binding SelectedTask}">
+
+            <ListView.View>
+                <GridView>
+
+                    <GridViewColumn Header="TaskID" Width="100" DisplayMemberBinding="{Binding TaskId}"/>
+
+                    <GridViewColumn Header="Дата создания" Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DateCreate, StringFormat={}{0:dd.MM.yyyy}}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="Дата изменения" Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DateChange, StringFormat={}{0:dd.MM.yyyy}}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="Активно" Width="100" DisplayMemberBinding="{Binding IsActive}"/>
+
+                    <GridViewColumn Header="Описание" Width="200">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Description}"
+                                           TextWrapping="Wrap"
+                                           TextAlignment="Left"
+                                           HorizontalAlignment="Left" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Button Content="Обновить таблицу"
+                ToolTip="Обновляет содержимое таблицы"
+                Grid.Row="2"
+                Margin="5,5,5,0" Padding="5"
+                Command="{Binding UpdateTableCommand}"/>
+
+        <GroupBox Header="Выбранное задание" Margin="5,5,5,0" Grid.Row="3">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Column="0" Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <!--TaskID-->
+                    <TextBlock Text="TaskID:" 
+                               ToolTip="ID задания"
+                               Grid.Row="0" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <TextBox Text="{Binding SelectedTask.TaskId, Mode=OneWay}" IsReadOnly="True"
+                             ToolTip="ID задания"
+                             Grid.Row="0" Grid.Column="1"
+                             Margin="5,5,5,0" Padding="2"/>
+
+                    <!--Дата создания-->
+                    <TextBlock Text="Дата создания:" 
+                               ToolTip="Дата создания задания"
+                               Grid.Row="1" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <TextBox Text="{Binding SelectedTask.DateCreate, StringFormat={}{0:dd.MM.yyyy}, TargetNullValue='', Mode=OneWay}" 
+                             IsReadOnly="True"
+                             ToolTip="Дата создания задания"
+                             Grid.Row="1" Grid.Column="1"
+                             Margin="5,5,5,0" Padding="2"/>
+
+                    <!--Дата изменения-->
+                    <TextBlock Text="Дата изменения:" 
+                               ToolTip="Дата изменения задания"
+                               Grid.Row="2" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <TextBox Text="{Binding SelectedTask.DateChange, StringFormat={}{0:dd.MM.yyyy}, TargetNullValue='', Mode=OneWay}" 
+                             IsReadOnly="True"
+                             ToolTip="Дата изменения задания"
+                             Grid.Row="2" Grid.Column="1"
+                             Margin="5,5,5,0" Padding="2"/>
+                </Grid>
+
+                <Grid Grid.Column="1" Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <!--Активно-->
+                    <TextBlock Text="Активно:" 
+                               ToolTip="Активность задания"
+                               Grid.Row="0" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <TextBox Text="{Binding SelectedTask.IsActive, Mode=OneWay}" IsReadOnly="True"
+                             ToolTip="Активность задания"
+                             Grid.Row="0" Grid.Column="1"
+                             Margin="5,5,5,0" Padding="2"/>
+
+                    <!--Описание-->
+                    <TextBlock Text="Описание:" 
+                               ToolTip="Описание задания"
+                               Grid.Row="1" Grid.Column="0"
+                               Margin="5,5,5,0" Padding="2"/>
+
+                    <TextBox Text="{Binding SelectedTask.Description, Mode=OneWay}"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             ToolTip="Описание задания"
+                             Grid.Row="1" Grid.Column="1" Grid.RowSpan="2"
+                             Margin="5,5,5,0" Padding="2"/>
+                </Grid>
+
+                <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Content="Показать в модели"
+                            ToolTip="Показать элемент в модели"
+                            Grid.Column="0"
+                            Margin="5,5,0,0" Padding="2"
+                            Command="{Binding ShowElementCommand}"/>
+
+                    <Button Content="Закрыть задание"
+                            ToolTip="Закрыть задание. Задание будет отмечено как выполненное"
+                            Grid.Column="1"
+                            Margin="5,5,5,0" Padding="2"
+                            Command="{Binding CloseTaskCommand}"/>
+
+                    <Button Content="Открыть задание"
+                            ToolTip="Открыть задание. Задание будет отмечено как невыполненное"
+                            Grid.Column="2"
+                            Margin="0,5,5,0" Padding="2"
+                            Command="{Binding OpenTaskCommand}"/>
+
+                </Grid>
+                
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Создание задания" Margin="5,5,5,5" Grid.Row="4">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <Button Content="Выбрать элемент в модели"
+                        ToolTip="Перейти к выбору элемента в модели для создания задачи"
+                        Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"
+                        Margin="5,5,5,0" Padding="2"
+                        Command="{Binding SelectModelElementCommand}"/>
+
+                <TextBlock Text="ID элемента:"
+                           ToolTip="ID выбранного элемента в модели"
+                           Grid.Column="0" Grid.Row="1" 
+                           Margin="5,5,5,5" Padding="2"/>
+
+                <TextBox Text="{Binding SelectedElementIdString, Mode=OneWay}" 
+                         IsReadOnly="True"
+                         Grid.Column="1" Grid.Row="1"
+                         Margin="0,5,5,5" Padding="2"/>
+
+                <TextBlock Text="Описание:"
+                           VerticalAlignment="Center"
+                           ToolTip="Описание новой задачи"
+                           Grid.Column="2" Grid.Row="0" Grid.RowSpan="2"
+                           Margin="5,5,5,5" Padding="2"/>
+
+                <TextBox Text="{Binding NewTaskDescription, Mode=TwoWay}"
+                         VerticalScrollBarVisibility="Auto"
+                         TextWrapping="Wrap"
+                         ToolTip="Описание новой задачи"
+                         Grid.Column="3" Grid.Row="0" Grid.RowSpan="2"
+                         Margin="0,5,5,5" Padding="2"/>
+
+                <Button Content="Создать задание"
+                        ToolTip="Создать задание по выбранному элементу"
+                        HorizontalAlignment="Right"
+                        Grid.Column="3" Grid.Row="2"
+                        Margin="0,5,5,5" Padding="20,2,20,2"
+                        Command="{Binding CreateTaskCommand}"/>
+
+            </Grid>
+            
+        </GroupBox>
+
+    </Grid>
+</Window>

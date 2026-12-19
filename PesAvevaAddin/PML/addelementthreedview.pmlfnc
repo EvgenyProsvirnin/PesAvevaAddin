@@ -1,0 +1,4 @@
+define function !!addelementthreedview(!reference is STRING)
+	!PesAddinDbref = object DBREF(!reference)
+	ADD $!PesAddinDbref
+endfunction

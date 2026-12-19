@@ -1,0 +1,7 @@
+define function !!customelementpick()
+!!CE = /*
+ID @
+handle any
+return
+endhandle
+endfunction

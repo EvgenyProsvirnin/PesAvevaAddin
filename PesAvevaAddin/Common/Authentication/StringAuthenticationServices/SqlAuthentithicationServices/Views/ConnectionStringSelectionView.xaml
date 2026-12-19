@@ -1,0 +1,52 @@
+﻿<Window x:Class="PesAvevaAddin.Common.Authentication.StringAuthenticationServices.SqlAuthentithicationServices.Views.ConnectionStringSelectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PesAvevaAddin.Common.Authentication.StringAuthenticationServices.SqlAuthentithicationServices.Views"
+             Title="Авторизация: выбор способа" MinWidth="300" 
+             SizeToContent="WidthAndHeight" ResizeMode="NoResize" 
+             WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Выберите способ авторизации"
+                   ToolTip="Выберите способ авторизации, который вы создали ранее"
+                   Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                   Margin="5,5,5,0" Padding="2"/>
+
+        <ComboBox ToolTip="Выберите способ авторизации, который вы создали ранее"
+                  Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                  Margin="5,5,5,0" Padding="2"
+                  ItemsSource="{Binding FileNameList}"
+                  SelectedItem="{Binding SelectedFileName}"/>
+
+        <Button Content="Добавить"
+                ToolTip="Создать новый способ подключения"
+                Grid.Row="2" Grid.Column="0"
+                Margin="5,5,2.5,0" Padding="2"
+                Command="{Binding AddNewFileCommand}"/>
+
+        <Button Content="Удалить"
+                ToolTip="Удалить выбранный способ подключения"
+                Grid.Row="2" Grid.Column="1"
+                Margin="2.5,5,5,0" Padding="2"
+                Command="{Binding RemoveSelectedFileCommand}"/>
+
+        <Button Content="Применить"
+                ToolTip="Применить способ авторизации"
+                Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+                Margin="5,5,5,5" Padding="4"
+                Command="{Binding ApplyFileCommand}"/>
+
+    </Grid>
+</Window>

@@ -1,0 +1,35 @@
+define function !!lookthroughelement(!reference is STRING)
+
+    --получаем документ, вид и элемент
+    !doc = !!fmsys.currentDocument()
+    !view = !doc.view
+    !ref = object DBREF(!reference)
+    
+    -- Получаем Bounding Box
+
+    !vol = object VOLUME(!ref)
+    !bbFrom = !vol.from
+    !bbTo = !vol.to
+
+    -- Вычисляем размеры Bounding Box
+    !dx = !bbTo.east - !bbFrom.east
+    !dy = !bbTo.north - !bbFrom.north
+    !dz = !bbTo.up - !bbFrom.up
+
+    -- Вычисляем диагональ Bounding Box
+    !diagonal = sqrt(!dx * !dx + !dy * !dy + !dz * !dz)
+
+    -- Вычисляем радиус с запасом 20%
+    !radius = !diagonal / 2 * 1.2
+
+    -- Формируем координаты точки наведения
+    !pos = !ref.pos
+
+    !thru[1] = (!bbFrom.east + !bbTo.east) / 2
+    !thru[2] = (!bbFrom.north + !bbTo.north) / 2
+    !thru[3] = (!bbFrom.up + !bbTo.up) / 2
+    !view.through = !thru
+
+    !view.radius = !radius
+
+endfunction

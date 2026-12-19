@@ -1,0 +1,105 @@
+﻿<Window x:Class="PesAvevaAddin.Common.Authentication.StringAuthenticationServices.SqlAuthentithicationServices.Views.ConnectionStringCreationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PesAvevaAddin.Common.Authentication.StringAuthenticationServices.SqlAuthentithicationServices.Views"
+             Title="Авторизация: создание способа" MinWidth="300" 
+             SizeToContent="WidthAndHeight" ResizeMode="NoResize" 
+             WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Имя способа:"
+                   ToolTip="Имя нового способа авторизации"
+                   Grid.Row="0" Grid.Column="0"
+                   Margin="5,5,2.5,0" Padding="2"/>
+
+        <TextBox Text="{Binding NewNameConnectionString}"
+                 ToolTip="Имя нового способа авторизации"
+                 Grid.Row="0" Grid.Column="1"
+                 Margin="2.5,5,5,0" Padding="2"/>
+
+        <TextBlock Text="Ссылка на сервер:"
+                   ToolTip="IP-адрес и доменное имя сервера"
+                   Grid.Row="1" Grid.Column="0"
+                   Margin="5,5,2.5,0" Padding="2"/>
+
+        <TextBox Text="{Binding IpDomainName}"
+                 ToolTip="IP-адрес и доменное имя сервера"
+                 Grid.Row="1" Grid.Column="1"
+                 Margin="2.5,5,5,0" Padding="2"/>
+
+        <TextBlock Text="Порт сервера:"
+                   ToolTip="Номер порта сервера"
+                   Grid.Row="2" Grid.Column="0"
+                   Margin="5,5,2.5,0" Padding="2"/>
+
+        <TextBox Text="{Binding PortNumber}"
+                 ToolTip="Номер порта сервера"
+                 Grid.Row="2" Grid.Column="1"
+                 Margin="2.5,5,5,0" Padding="2"/>
+
+        <TextBlock Text="База данных:"
+                   ToolTip="Имя базы данных"
+                   Grid.Row="3" Grid.Column="0"
+                   Margin="5,5,2.5,0" Padding="2"/>
+
+        <TextBox Text="{Binding DatabaseName}"
+                 ToolTip="Имя базы данных"
+                 Grid.Row="3" Grid.Column="1"
+                 Margin="2.5,5,5,0" Padding="2"/>
+
+        <TextBlock Text="Имя пользователя:"
+                   ToolTip="Имя пользователя СУБД"
+                   Grid.Row="4" Grid.Column="0"
+                   Margin="5,5,2.5,0" Padding="2"/>
+
+        <TextBox Text="{Binding SqlUsername}"
+                 ToolTip="Имя пользователя СУБД"
+                 Grid.Row="4" Grid.Column="1"
+                 Margin="2.5,5,5,0" Padding="2"/>
+
+        <TextBlock Text="Пароль:"
+                   ToolTip="Пароль пользователя СУБД"
+                   Grid.Row="5" Grid.Column="0"
+                   Margin="5,5,2.5,0" Padding="2"/>
+
+        <PasswordBox x:Name="UserPassword"
+                     ToolTip="Пароль пользователя СУБД"
+                     Grid.Row="5" Grid.Column="1"
+                     Margin="2.5,5,5,0" Padding="2"/>
+
+        <CheckBox Content="Использовать шифрование"
+                  ToolTip="Включить шифрование. Рекомендуемое значение: ДА"
+                  Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"
+                  Margin="2.5,5,5,0" Padding="2"
+                  IsChecked="{Binding EncryptConnection}"/>
+
+        <CheckBox Content="Доверять сертификату сервера"
+                  ToolTip="Доверять сертификату сервера. Рекомендуемое значение: НЕТ. Для самоподписанных сертификатов используйте значение: ДА"
+                  Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
+                  Margin="2.5,5,5,0" Padding="2"
+                  IsChecked="{Binding TrustServerCertificate}"/>
+
+        <Button Content="Применить"
+                ToolTip="Применить способ авторизации"
+                Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
+                Margin="5,5,5,5" Padding="4"
+                Command="{Binding ApplyConnectionStringCommand}"/>
+    </Grid>
+</Window>
